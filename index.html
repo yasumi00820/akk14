@@ -40,7 +40,6 @@
 
   const items = [...container.children];
 
-  // Wait for video dimensions
   await Promise.all(
     items.map(item => {
       if (item.tagName !== "VIDEO") {
@@ -68,7 +67,6 @@
     })
   );
 
-  // Remove media that failed to load
   const media = items.filter(item => {
     const valid = item.tagName === "VIDEO"
       ? item.videoWidth > 0
@@ -81,7 +79,6 @@
 
   if (!media.length) return;
 
-  // Randomize order
   for (let i = media.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [media[i], media[j]] = [media[j], media[i]];
@@ -105,7 +102,6 @@
 
   if (!loopWidth) return;
 
-  // Duplicate media
   const copies = Math.ceil(container.clientWidth / loopWidth) + 1;
 
   for (let i = 0; i < copies; i++) {
