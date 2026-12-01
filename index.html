@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AKK14</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <section id="kuvat_container">
+            <video
+                src="kuvat/32F4DC93-B2B2-4899-8FC0-3E8599442424.MP4"
+                class="kuva kuva1"
+                autoplay="autoplay"
+                muted="muted"
+                playsinline="playsinline"
+                loop="loop"></video>
+                
+            <img src="kuvat/kuva1.jpg" class="kuva kuva1" alt="">
+            <img src="kuvat/kuva2.jpg" class="kuva kuva1" alt="">
+            <img src="kuvat/kuva3.jpg" class="kuva kuva1" alt="">
+            <img src="kuvat/kuva4.jpg" class="kuva kuva1" alt="">
+            <img src="kuvat/kuva5.jpg" class="kuva kuva1" alt="">
+            <img src="kuvat/kuva6.jpg" class="kuva kuva1" alt="">
+            <img src="kuvat/kuva7.jpg" class="kuva kuva1" alt="">
+
+        </section>
+
+        <h1>Welcome to the opening of Aleksis Kiven katu 14 on Thursday 10.12. between
+            17:00–20:00. Glühwein will be served!</h1>
+
+    </body>
+
+    <script>
+ window.addEventListener("load", async () => {
+  const container = document.querySelector("#kuvat_container");
+
+  if (!container) return;
+
+  const items = [...container.children];
+
+  // Wait for video dimensions
+  await Promise.all(
+    items.map(item => {
+      if (item.tagName !== "VIDEO") {
+        return Promise.resolve();
+      }
+
+      item.muted = true;
+      item.playsInline = true;
+
+      if (item.readyState >= 1 || item.error) {
+        return Promise.resolve();
+      }
+
+      return new Promise(resolve => {
+        item.addEventListener("loadedmetadata", resolve, {
+          once: true
+        });
+
+        item.addEventListener("error", resolve, {
+          once: true
+        });
+
+        setTimeout(resolve, 3000);
+      });
+    })
+  );
+
+  // Remove media that failed to load
+  const media = items.filter(item => {
+    const valid = item.tagName === "VIDEO"
+      ? item.videoWidth > 0
+      : item.naturalWidth > 0;
+
+    if (!valid) item.remove();
+
+    return valid;
+  });
+
+  if (!media.length) return;
+
+  // Randomize order
+  for (let i = media.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [media[i], media[j]] = [media[j], media[i]];
+  }
+
+  const track = document.createElement("div");
+  track.className = "kuvat_track";
+
+  media.forEach(item => {
+    const width = item.videoWidth || item.naturalWidth;
+    const height = item.videoHeight || item.naturalHeight;
+
+    item.style.aspectRatio = `${width} / ${height}`;
+
+    track.appendChild(item);
+  });
+
+  container.appendChild(track);
+
+  const loopWidth = track.getBoundingClientRect().width;
+
+  if (!loopWidth) return;
+
+  // Duplicate media
+  const copies = Math.ceil(container.clientWidth / loopWidth) + 1;
+
+  for (let i = 0; i < copies; i++) {
+    media.forEach(item => {
+      const clone = item.cloneNode(true);
+
+      clone.setAttribute("aria-hidden", "true");
+
+      if (clone.tagName === "VIDEO") {
+        clone.muted = true;
+        clone.playsInline = true;
+        clone.autoplay = true;
+        clone.loop = true;
+      }
+
+      track.appendChild(clone);
+
+      if (clone.tagName === "VIDEO") {
+        clone.play().catch(() => {});
+      }
+    });
+  }
+
+  media.forEach(item => {
+    if (item.tagName === "VIDEO") {
+      item.play().catch(() => {});
+    }
+  });
+
+  let position = 0;
+  let previousTime = performance.now();
+
+  const speed = 25;
+
+  function animate(time) {
+    const delta = Math.min((time - previousTime) / 1000, 0.05);
+
+    previousTime = time;
+    position = (position + speed * delta) % loopWidth;
+
+    track.style.transform = `translate3d(${-position}px, 0, 0)`;
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(() => {
+  track.style.transform = "translate3d(0, 0, 0)";
+
+  requestAnimationFrame(time => {
+    previousTime = time;
+
+    container.classList.add("is-ready");
+
+    animate(time);
+  });
+});
+});
+    </script>
+
+</html>

@@ -1,0 +1,77 @@
+body {
+  margin: 0;
+  padding: 0;
+  width: 100dvw;
+  height: 100dvh;
+
+  overflow: hidden;
+}
+
+#kuvat_container {
+  width: 100dvw;
+  height: 100dvh;
+
+  display: flex;
+  overflow: hidden;
+}
+
+.kuvat_track {
+  display: flex;
+
+  height: 100%;
+  width: max-content;
+  flex-shrink: 0;
+
+  will-change: transform;
+}
+
+#kuvat_container .kuva {
+  display: block;
+
+  height: 100%;
+  width: auto;
+
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.kuvat_track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+
+  will-change: transform;
+}
+
+h1 {
+  position: absolute;
+  top: .5rem;
+  left: 2rem;
+
+  margin: 0;
+
+  font-family: 'Times New Roman', Times, serif;
+
+  font-weight: bolder;
+
+  color: yellow;
+
+  font-size: 4rem;
+
+  margin-right: 2rem;
+
+  @media (max-width: 500px) {
+    top: 2rem;
+  }
+
+
+}
+
+#kuvat_container {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#kuvat_container.is-ready {
+  opacity: 1;
+}
