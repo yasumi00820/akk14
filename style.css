@@ -61,8 +61,10 @@ h1 {
   margin-right: 2rem;
 
   @media (max-width: 500px) {
-    top: 2rem;
-  }
+    top: 1rem;
+    left: 1rem;
+
+    font-size: 3rem;
 
 
 }
